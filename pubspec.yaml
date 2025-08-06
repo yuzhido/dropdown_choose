@@ -1,7 +1,7 @@
 name: dropdown_choose
-description: "A new Flutter package project."
+description: "一个支持单选/多选、本地/远程数据、筛选的下拉选择Flutter组件"
 version: 0.0.1
-homepage:
+repository: https://github.com/yuzhido/dropdown_choose.git
 
 environment:
   sdk: ^3.8.0
