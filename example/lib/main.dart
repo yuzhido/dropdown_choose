@@ -51,7 +51,10 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF007AFF),
         foregroundColor: Colors.white,
-        title: const Text('Dropdown Choose 示例', style: TextStyle(fontWeight: FontWeight.w600)),
+        title: const Text(
+          'Dropdown Choose 示例',
+          style: TextStyle(fontWeight: FontWeight.w600),
+        ),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -73,9 +76,12 @@ class _MyHomePageState extends State<MyHomePage> {
                   setState(() {
                     singleSelectedValue = value;
                   });
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('单选选择了: ${value.label}'), backgroundColor: const Color(0xFF007AFF)));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('单选选择了: ${value.label}'),
+                      backgroundColor: const Color(0xFF007AFF),
+                    ),
+                  );
                 },
               ),
               footer: Text(
@@ -100,7 +106,9 @@ class _MyHomePageState extends State<MyHomePage> {
                   });
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('多选选择了: ${values.map((e) => e.label).join(", ")}'),
+                      content: Text(
+                        '多选选择了: ${values.map((e) => e.label).join(", ")}',
+                      ),
                       backgroundColor: const Color(0xFF007AFF),
                     ),
                   );
@@ -123,9 +131,12 @@ class _MyHomePageState extends State<MyHomePage> {
                   setState(() {
                     singleSelectedValue = value;
                   });
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('筛选选择了: ${value.label}'), backgroundColor: const Color(0xFF28A745)));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('筛选选择了: ${value.label}'),
+                      backgroundColor: const Color(0xFF28A745),
+                    ),
+                  );
                 },
               ),
               footer: Text(
@@ -150,9 +161,12 @@ class _MyHomePageState extends State<MyHomePage> {
                 },
                 remote: true,
                 onSingleSelected: (SelectData value) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text('远程数据选择了: ${value.label}'), backgroundColor: const Color(0xFF17A2B8)));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('远程数据选择了: ${value.label}'),
+                      backgroundColor: const Color(0xFF17A2B8),
+                    ),
+                  );
                 },
               ),
             ),
@@ -168,7 +182,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 onMultipleSelected: (List<SelectData> values) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('筛选多选选择了: ${values.map((e) => e.label).join(", ")}'),
+                      content: Text(
+                        '筛选多选选择了: ${values.map((e) => e.label).join(", ")}',
+                      ),
                       backgroundColor: const Color(0xFF28A745),
                     ),
                   );
@@ -195,7 +211,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 onMultipleSelected: (List<SelectData> values) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('远程多选选择了: ${values.map((e) => e.label).join(", ")}'),
+                      content: Text(
+                        '远程多选选择了: ${values.map((e) => e.label).join(", ")}',
+                      ),
                       backgroundColor: const Color(0xFF17A2B8),
                     ),
                   );
@@ -209,24 +227,42 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-  Widget _buildSectionCard({required String title, required String subtitle, required Widget child, Widget? footer}) {
+  Widget _buildSectionCard({
+    required String title,
+    required String subtitle,
+    required Widget child,
+    Widget? footer,
+  }) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF333333)),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF333333),
+            ),
           ),
           const SizedBox(height: 4),
-          Text(subtitle, style: const TextStyle(fontSize: 14, color: Color(0xFF666666))),
+          Text(
+            subtitle,
+            style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
+          ),
           const SizedBox(height: 16),
           child,
           if (footer != null) ...[const SizedBox(height: 12), footer],
